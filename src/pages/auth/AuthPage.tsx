@@ -43,13 +43,17 @@ export default function AuthPage({ mode }: { mode: Mode }) {
   };
 
   const handleGoogle = async () => {
-    await supabase.auth.signInWithOAuth({
+    const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: window.location.origin,
+        redirectTo: `${window.location.origin}/auth/verify`,
       },
     });
-  };
+
+    if (error) {
+      console.error("GOOGLE LOGIN ERROR:", error);
+    }
+  }
 
   return (
     <AuthLayout>
