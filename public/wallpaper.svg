@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241f1b"/>
+      <stop offset="0.48" stop-color="#6f5037"/>
+      <stop offset="1" stop-color="#c7a575"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="58%">
+      <stop offset="0" stop-color="#f1d7a8" stop-opacity="0.72"/>
+      <stop offset="0.55" stop-color="#a8754b" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#241f1b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="8"/>
+      <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .11 0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#base)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <path d="M-100 880 C260 610 450 960 760 690 C1080 410 1260 690 1720 250 L1720 1000 L-100 1000Z" fill="#171311" opacity="0.48"/>
+  <path d="M-80 760 C260 520 520 820 790 620 C1040 435 1240 510 1680 170" fill="none" stroke="#f5e8cf" stroke-opacity="0.22" stroke-width="34"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.42"/>
+</svg>

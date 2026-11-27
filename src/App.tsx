@@ -513,6 +513,7 @@ function Router() {
     return (
       <AuthPage
         mode={mode}
+        onNavigate={navigate}
       />
     );
   }

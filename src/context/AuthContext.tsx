@@ -29,7 +29,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const ensureProfile = async (user: User) => {
-    const isAdmin = user.email?.toLowerCase() === "yaharafashionhouse@gmail.com";
     const { data } = await supabase
       .from("profiles")
       .select("id")
@@ -48,10 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         id: user.id,
         full_name: fullName,
         avatar_url: avatarUrl,
-        is_admin: isAdmin,
       });
-    } else {
-      await supabase.from("profiles").update({ is_admin: isAdmin }).eq("id", user.id);
     }
     await loadProfile(user.id);
   };

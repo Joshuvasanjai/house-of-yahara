@@ -46,11 +46,16 @@ export const defaultSettings: SiteSettings = {
     },
 
     background: {
-        globalImage: null,
+        globalImage: "/wallpaper.svg",
         position: "center",
         size: "cover",
         repeat: "no-repeat",
         overlay: "#000000",
-        overlayOpacity: 0,
+        overlayOpacity: 0.12,
     },
 };
+
+// Guaranteed local wallpaper fallback
+export function getWallpaper() {
+    return defaultSettings.background.globalImage || "/wallpaper.svg";
+}

@@ -210,7 +210,7 @@ function getImageUrl(settings: HomepageSettings) {
     return background;
   }
 
-  return "";
+  return "/wallpaper.svg";
 }
 
 /* =========================================================
@@ -616,42 +616,34 @@ export default function StorePage({
     homepage.section_text_color ||
     undefined;
 
-  const pageBackground =
-    homepage.homepage_background_color ||
-    undefined;
-
   /* =======================================================
      FONT SIZES
   ======================================================= */
 
-  const heroTitleSize =
-    homepage.hero_title_size ||
-    DEFAULT_SETTINGS.hero_title_size;
+  const heroTitleSize: string | number =
+    typeof homepage.hero_title_size === "string" && homepage.hero_title_size.trim()
+      ? homepage.hero_title_size
+      : "64px";
 
-  const heroDescriptionSize =
-    homepage.hero_description_size ||
-    DEFAULT_SETTINGS.hero_description_size;
+  const heroDescriptionSize: string | number =
+    typeof homepage.hero_description_size === "string" && homepage.hero_description_size.trim()
+      ? homepage.hero_description_size
+      : "18px";
 
   /* =======================================================
      RENDER
   ======================================================= */
 
   return (
-    <div
-      className="min-h-screen"
-      style={{
-        backgroundColor:
-          pageBackground,
-      }}
-    >
+    <div className="min-h-screen bg-transparent">
       {/* ===================================================
           HERO
       =================================================== */}
 
-      <section className="relative overflow-hidden">
+      <section className="relative isolate overflow-hidden">
         {heroImage && (
           <div
-            className="absolute inset-0 -z-20 bg-cover bg-center"
+            className="absolute inset-0 z-0 bg-cover bg-center"
             style={{
               backgroundImage: `url("${heroImage}")`,
             }}
@@ -659,10 +651,10 @@ export default function StorePage({
         )}
 
         {heroImage && (
-          <div className="absolute inset-0 -z-10 bg-black/30" />
+          <div className="absolute inset-0 z-[1] bg-black/30" />
         )}
 
-        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 lg:py-32">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 md:py-28 lg:py-32">
           <div
             className={`max-w-3xl ${heroImage
                 ? "rounded-3xl bg-black/20 p-6 backdrop-blur-[2px] md:p-10"
